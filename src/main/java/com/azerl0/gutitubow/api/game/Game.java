@@ -233,4 +233,9 @@ public interface Game {
     @NotNull SpectatorManager getSpectatorManager();
 
     @NotNull GameMapSelectorGUI getGameMapSelectorGUI();
+
+    /**
+     * ドッペルゲンガーイベントによって変更されたスキンや名前をリセット
+     */
+    void resetDoppelganger();
 }

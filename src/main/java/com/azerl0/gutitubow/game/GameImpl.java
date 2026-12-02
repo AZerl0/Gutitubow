@@ -15,6 +15,9 @@ import com.azerl0.gutitubow.event.gameplayer.GamePlayerWinEvent;
 import com.azerl0.gutitubow.gui.guis.GameGUI;
 import com.azerl0.gutitubow.gui.guis.GameMapSelectorGUI;
 import com.azerl0.gutitubow.manager.LogManager;
+import com.azerl0.gutitubow.profiler.Profile;
+import com.azerl0.gutitubow.profiler.ProfileChangeReason;
+import com.azerl0.gutitubow.profiler.ProfileManager;
 import com.azerl0.gutitubow.scoreboard.PlayerBoard;
 import com.azerl0.gutitubow.scoreboard.PlayerBoardManager;
 import com.azerl0.gutitubow.scoreboard.ScoreboardManager;
@@ -1052,4 +1055,12 @@ public class GameImpl implements Game {
         return gutitubowManagers;
     }
 
+    @Override
+    public void resetDoppelganger() {
+        ProfileManager profileManager = gutitubow.getGutitubowManagers().getProfileManager();
+        profileManager.allProfileConsumer(profile -> {
+            profile.resetName(ProfileChangeReason.DOPPELGANGER);
+            profile.resetSkin(ProfileChangeReason.DOPPELGANGER);
+        });
+    }
 }

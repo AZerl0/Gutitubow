@@ -25,6 +25,7 @@ public class GameCommand {
                         .then(literal("checkgameover").executes(GameCommand::checkGameOver))
                         .then(literal("gui").executes(GameCommand::gui))
                         .then(literal("resetarena").executes(GameCommand::resetArena))
+                        .then(literal("resetdoppelganger").executes(GameCommand::resetDoppelganger))
                         .build(),
                 "Gutitubow game command"
         );
@@ -66,6 +67,13 @@ public class GameCommand {
         CommandSender sender = context.getSource().getSender();
         getGame().resetArena();
         sender.sendMessage(Component.text("アリーナをリセットしました"));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int resetDoppelganger(CommandContext<CommandSourceStack> context) {
+        CommandSender sender = context.getSource().getSender();
+        getGame().resetDoppelganger();
+        sender.sendMessage(Component.text("ドッペルゲンガーイベントの効果をリセットしました"));
         return Command.SINGLE_SUCCESS;
     }
 
