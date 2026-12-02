@@ -23,7 +23,7 @@ public class GameCommand {
                         .then(literal("start").executes(GameCommand::start))
                         .then(literal("reset").executes(GameCommand::reset))
                         .then(literal("checkgameover").executes(GameCommand::checkGameOver))
-                        .then(literal("gui").executes(GameCommand::gui))
+                        .then(literal("menu").executes(GameCommand::gui))
                         .then(literal("resetarena").executes(GameCommand::resetArena))
                         .then(literal("resetdoppelganger").executes(GameCommand::resetDoppelganger))
                         .build(),
