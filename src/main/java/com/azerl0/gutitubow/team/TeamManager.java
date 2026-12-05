@@ -177,9 +177,11 @@ public class TeamManager {
     }
 
     public void randomTeam() {
-        List<Player> skipPlayers = List.of();
-        List<Player> players = new ArrayList<>(Bukkit.getOnlinePlayers());
-        players.removeAll(skipPlayers);
+        List<Player> players = new ArrayList<>();
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            if (game.getSpectatorManager().isSpectator(player)) continue;
+            players.add(player);
+        }
         Collections.shuffle(players);
 
         for (Player player : players) {
@@ -187,7 +189,6 @@ public class TeamManager {
             GameTeam near = getNearCanJoinTeam();
             if (near == null) return;
             joinTeam(player, near);
-
         }
     }
 
