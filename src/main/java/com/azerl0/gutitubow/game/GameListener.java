@@ -27,6 +27,7 @@ import org.bukkit.event.block.BlockDropItemEvent;
 import org.bukkit.event.entity.EntityShootBowEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.player.*;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 
@@ -251,6 +252,8 @@ public class GameListener implements Listener {
         if (event.getRightClicked() instanceof Player inteactPlayer) {
             Player player = event.getPlayer();
             if (player.getGameMode() != GameMode.SPECTATOR) return;
+            if (event.getHand() == EquipmentSlot.OFF_HAND) return;
+
             GamePlayer interactGamePlayer = game.getGamePlayer(inteactPlayer);
             Ability ability = gutitubow.getGutitubowManagers().getAbilityManager().getAbility(inteactPlayer);
             Component abilityName = ability == null ? Component.text("なし") : ability.getType().getName();
