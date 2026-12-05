@@ -32,8 +32,8 @@ public class EntityFlagManager {
         resendTask = new BukkitRunnable() {
             @Override
             public void run() {
-                for (Player onliePlayer : Bukkit.getOnlinePlayers()) {
-                    resendFlags(onliePlayer);
+                for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+                    resendFlags(onlinePlayer);
                 }
             }
         }.runTaskTimer(plugin, 15L, 1L);
