@@ -868,8 +868,11 @@ public class GameImpl implements Game {
         for (GamePlayer otherGamePlayer : otherPlayers) {
             Player player = otherGamePlayer.getPlayer();
             if (player == null) continue;
+            NamedTextColor otherColor = otherGamePlayer.getTeam() != null
+                    ? otherGamePlayer.getTeam().getTeamColor()
+                    : NamedTextColor.GRAY;
             rankingComponent = rankingComponent.append(Component.text("\n"));
-            rankingComponent = rankingComponent.append(getRankingPlayerComponent(player, rank, team.getTeamColor()));
+            rankingComponent = rankingComponent.append(getRankingPlayerComponent(player, rank, otherColor));
             rank++;
         }
 
