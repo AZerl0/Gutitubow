@@ -163,15 +163,15 @@ public class EntityFlagManager {
         byte flags = (byte) 0;
         if (entity.isSneaking()) flags = (byte) (flags | 0x02);
 
-        if (entity instanceof Player player && player.isSprinting() ) flags = (byte) (flags | 0x08);
+        if (entity instanceof Player player && player.isSprinting()) flags = (byte) (flags | 0x08);
 
         if (entity instanceof LivingEntity livingEntity && livingEntity.isSwimming()) flags = (byte) (flags | 0x10);
 
-        if (entity instanceof LivingEntity livingEntity && livingEntity.hasPotionEffect(PotionEffectType.INVISIBILITY)) flags = (byte) (flags | 0x32);
+        if (entity instanceof LivingEntity livingEntity && livingEntity.hasPotionEffect(PotionEffectType.INVISIBILITY)) flags = (byte) (flags | 0x20);
 
         if (entity.isGlowing()) flags = (byte) (flags | 0x40);
 
-        if (entity instanceof LivingEntity livingEntity && livingEntity.isGliding()) flags = (byte) (flags | 0x128);
+        if (entity instanceof LivingEntity livingEntity && livingEntity.isGliding()) flags = (byte) (flags | 0x80);
 
         return flags;
     }
