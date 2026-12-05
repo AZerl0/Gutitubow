@@ -241,7 +241,12 @@ public class GameImpl implements Game {
             player.hideBossBar(this.bossBar);
             GamePlayer gamePlayer = gamePlayerManager.getGamePlayer(player);
             gamePlayer.resetFirstElytra();
+            gamePlayer.resetTotalHit();
+            gamePlayer.resetTotalKill();
             gamePlayer.updatePlayerBoard();
+            player.removePotionEffect(PotionEffectType.INVISIBILITY);
+            player.removePotionEffect(PotionEffectType.SLOWNESS);
+            player.setInvisible(false);
             GameTeam gameTeam = gamePlayer.getTeam();
             if (gameTeam != null) {
                 for (GamePlayer otherGamePlayer : gameTeam.getPlayersWithout(player.getUniqueId())) {

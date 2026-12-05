@@ -158,6 +158,10 @@ public class GamePlayer {
         this.setTotalHit(0);
     }
 
+    public void resetTotalKill() {
+        setTotalKill(0);
+    }
+
     public int getArrowReloadTick() {
         return this.playerArrowReloadTick;
     }
