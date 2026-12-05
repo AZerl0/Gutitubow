@@ -786,6 +786,7 @@ public class GameImpl implements Game {
             player.stopSound(Sound.ENTITY_LIGHTNING_BOLT_THUNDER);
             player.stopSound(Sound.ENTITY_LIGHTNING_BOLT_IMPACT);
             player.playSound(player, Sound.UI_TOAST_CHALLENGE_COMPLETE, 1.0f, 1.0f);
+            player.getInventory().clear();
         }
     }
 
