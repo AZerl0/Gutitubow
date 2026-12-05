@@ -676,7 +676,8 @@ public class GameImpl implements Game {
                             .append(Component.text("フェーズを生き延びたため、回復ポーションを入手しました。\n").color(NamedTextColor.GREEN))
                     );
                 } else {
-                    player.setHealth(player.getHealth() + 2.0);
+                    double maxHp = Objects.requireNonNull(player.getAttribute(Attribute.MAX_HEALTH)).getValue();
+                    player.setHealth(Math.min(maxHp, player.getHealth() + 2.0));
                     player.sendMessage(Component.text("\n[!]").color(NamedTextColor.GOLD)
                             .append(Component.text("フェーズを生き延びたため、体力が回復しました。\n").color(NamedTextColor.GREEN))
                     );
