@@ -45,7 +45,6 @@ public final class Gutitubow extends JavaPlugin {
     private static Gutitubow instance;
     private ConfigManager configManager;
     private FirstJoin firstJoin;
-    private EntityFlagManager flagManager;
     private PinManager pinManager;
     private FixLeftClickManager fixLeftClickManager;
     GutitubowManagers gutitubowManagers;
@@ -70,7 +69,6 @@ public final class Gutitubow extends JavaPlugin {
         firstJoin = new FirstJoin();
         this.fixLeftClickManager = new FixLeftClickManager(this);
         gutitubowManagers = createGutitubowManagers();
-        flagManager = new EntityFlagManager(this);
         pinManager = new PinManager(this);
 
         configManager.processConfigs();
@@ -87,7 +85,7 @@ public final class Gutitubow extends JavaPlugin {
         pluginManager.registerEvents(new GameListener(this, game), this);
         pluginManager.registerEvents(new GameEventListener(), this);
         pluginManager.registerEvents(new GUIListener(this), this);
-        pluginManager.registerEvents(new PacketListener(flagManager), this);
+        pluginManager.registerEvents(new PacketListener(gutitubowManagers.entityFlagManager()), this);
         pluginManager.registerEvents(new FixLeftClickListener(fixLeftClickManager), this);
         pluginManager.registerEvents(new PinListener(pinManager), this);
         pluginManager.registerEvents(new FirstJoin(), this);
@@ -96,7 +94,7 @@ public final class Gutitubow extends JavaPlugin {
 
         // packetListener登録
         EventManager eventManager = PacketEvents.getAPI().getEventManager();
-        packetListener = eventManager.registerListener(new PacketEventListener(this, flagManager), PacketListenerPriority.NORMAL);
+        packetListener = eventManager.registerListener(new PacketEventListener(this, gutitubowManagers.entityFlagManager()), PacketListenerPriority.NORMAL);
 
 
         for (World world : Bukkit.getWorlds()) {
@@ -150,7 +148,8 @@ public final class Gutitubow extends JavaPlugin {
                 profileManager,
                 debugManager,
                 gameMapManager,
-                gameManager
+                gameManager,
+                flagManager
         );
     }
 

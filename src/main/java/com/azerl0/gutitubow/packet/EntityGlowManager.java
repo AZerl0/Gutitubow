@@ -18,11 +18,11 @@ public class EntityGlowManager {
     }
 
     public void addGlow(@NotNull Player viewer,@NotNull Entity target) {
-        flagManager.addFlag(viewer, target, (byte) 0x40);
+        flagManager.setFlagState(viewer, target, EntityBaseFlag.GLOWING, FlagState.FORCE_ADDED);
     }
 
     public void removeGlow(@NotNull Player viewer,@NotNull Entity target) {
-        flagManager.removeFlag(viewer, target, (byte) 0x40);
+        flagManager.setFlagState(viewer, target, EntityBaseFlag.GLOWING, FlagState.FORCE_REMOVED);
     }
 
     public void setGlowColor(@NotNull Player viewer, @NotNull Entity entity, @NotNull NamedTextColor color) {

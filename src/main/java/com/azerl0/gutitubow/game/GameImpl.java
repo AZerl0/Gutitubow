@@ -265,6 +265,7 @@ public class GameImpl implements Game {
                 }
             }
         }
+        gutitubowManagers.entityFlagManager().clearAll();
         resetSoloPlayerTeams();
         if (arena != null) {
             arena.getBorder().setCenter(0.0, 0.0);

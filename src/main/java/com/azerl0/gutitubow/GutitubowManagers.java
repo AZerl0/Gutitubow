@@ -6,6 +6,7 @@ import com.azerl0.gutitubow.debug.DebugManager;
 import com.azerl0.gutitubow.entity.GutitubowEntityManager;
 import com.azerl0.gutitubow.game.GameManager;
 import com.azerl0.gutitubow.gamemap.GameMapManager;
+import com.azerl0.gutitubow.packet.EntityFlagManager;
 import com.azerl0.gutitubow.profiler.ProfileManager;
 import com.azerl0.gutitubow.profiler.SkinDataManager;
 import com.azerl0.gutitubow.scoreboard.ScoreboardManager;
@@ -22,6 +23,7 @@ public class GutitubowManagers {
     private final DebugManager debugManager;
     private final GameMapManager gameMapManager;
     private final GameManager gameManager;
+    private final EntityFlagManager flagManager;
 
     public GutitubowManagers(
             AbilityManager abilityManager,
@@ -33,7 +35,8 @@ public class GutitubowManagers {
             ProfileManager profileManager,
             DebugManager debugManager,
             GameMapManager gameMapManager,
-            GameManager gameManager
+            GameManager gameManager,
+            EntityFlagManager flagManager
     ) {
         this.abilityManager = abilityManager;
         this.glowManager = glowManager;
@@ -45,6 +48,7 @@ public class GutitubowManagers {
         this.debugManager = debugManager;
         this.gameMapManager = gameMapManager;
         this.gameManager = gameManager;
+        this.flagManager =flagManager;
     }
 
     public AbilityManager getAbilityManager() { return abilityManager; }
@@ -57,4 +61,5 @@ public class GutitubowManagers {
     public DebugManager getDebugManager() { return debugManager; }
     public GameMapManager getGameMapManager() { return gameMapManager; }
     public GameManager gameManager() { return gameManager; }
+    public EntityFlagManager entityFlagManager() { return flagManager; }
 }
