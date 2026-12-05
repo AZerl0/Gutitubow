@@ -134,6 +134,15 @@ public interface Game {
     boolean kill(@NotNull final GamePlayer gamePlayer, @NotNull final DamageSource damageSource);
 
     /**
+     * プレイヤーを死亡させる
+     * @param gamePlayer 死亡させるプレイヤー
+     * @param damageSource 死亡理由となるDamageSource
+     * @param checkGameOver ゲームオーバー判定を行うかどうか
+     * @return 処理が成功したか
+     */
+    boolean kill(@NotNull final GamePlayer gamePlayer, @NotNull final DamageSource damageSource, boolean checkGameOver);
+
+    /**
      * プレイヤーを蘇生する。
      * ログや花火などのエフェクトが伴う
      * @param player 蘇生されるプレイヤー

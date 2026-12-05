@@ -710,18 +710,20 @@ public class GameImpl implements Game {
 
     @Override
     public boolean kill(@NotNull GamePlayer gamePlayer, @NotNull DamageSource damageSource) {
+        return kill(gamePlayer, damageSource, true);
+    }
+
+    @Override
+    public boolean kill(@NotNull GamePlayer gamePlayer, @NotNull DamageSource damageSource, boolean checkGameOver) {
         GamePlayerDeathEvent deathEvent = new GamePlayerDeathEvent(gamePlayer, damageSource);
         Bukkit.getPluginManager().callEvent(deathEvent);
         if (deathEvent.isCancelled()) return false;
 
         alivePlayers.remove(gamePlayer);
-        if (!deathOrder.contains(gamePlayer)) {
-            deathOrder.remove(gamePlayer);
-            deathOrder.add(gamePlayer);
-        }
+        deathOrder.remove(gamePlayer);
+        deathOrder.add(gamePlayer);
 
-        if (!debugManager.isDisableCheckGameOver() && isStarted()) checkGameOver();
-
+        if (checkGameOver && !debugManager.isDisableCheckGameOver()) checkGameOver();
 
         return true;
     }
@@ -759,6 +761,8 @@ public class GameImpl implements Game {
 
     @Override
     public void checkGameOver() {
+        if (!isStarted()) return;
+
         if (alivePlayers.isEmpty()) {
             gameOver();
         } else {

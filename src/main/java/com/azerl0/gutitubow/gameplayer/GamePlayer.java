@@ -699,7 +699,7 @@ public class GamePlayer {
         double newAmount = event.getAmount();
 
         if (player.getHealth() + player.getAbsorptionAmount() <= newAmount) {
-            boolean success = game.kill(this, damageSource);
+            boolean success = game.kill(this, damageSource, false);
             if (success) {
                 if (attacker != null) {
                     GamePlayer attackerGamePlayer = getGame().getGamePlayer(attacker);
@@ -707,6 +707,9 @@ public class GamePlayer {
                     Bukkit.getPluginManager().callEvent(killEvent);
 
                     attackerGamePlayer.onKill(killEvent);
+                }
+                if (!gutitubow.getGutitubowManagers().getDebugManager().isDisableCheckGameOver()) {
+                    game.checkGameOver();
                 }
             }
         } else {
