@@ -10,9 +10,7 @@ import com.azerl0.gutitubow.event.gameplayer.*;
 import com.azerl0.gutitubow.game.GutitubowGameMode;
 import com.azerl0.gutitubow.scoreboard.PlayerBoard;
 import com.azerl0.gutitubow.team.GameTeam;
-import com.azerl0.gutitubow.util.ComponentUtil;
-import com.azerl0.gutitubow.util.ItemUtil;
-import com.azerl0.gutitubow.util.PostEffectUtil;
+import com.azerl0.gutitubow.util.*;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -37,6 +35,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
+import java.util.function.Consumer;
 
 public class GamePlayer {
     public final int COMPASS_TELEPORT_TICK = 10 * 20;
@@ -382,8 +381,9 @@ public class GamePlayer {
 
             if (remainedErasureTick > 0) {
                 remainedErasureTick--;
-
             }
+
+            updateBedrockBorderParticle(player);
         }
 
         if (firstElytraFlag && player != null) {
@@ -860,5 +860,80 @@ public class GamePlayer {
             return false;
         }
         return true;
+    }
+
+    private void updateBedrockBorderParticle(Player player) {
+        if (player.getWorld().getGameTime() % 7 != 0) return;
+        if (!PlayerUtil.isBedrock(player)) return;
+
+        WorldBorder border = player.getWorld().getWorldBorder();
+
+        if (border.getSize() < 50) {
+            spawnBorderParticle(border.getCenter(), border.getSize(), player.getY(), player);
+        } else {
+            Location center = border.getCenter().clone();
+            double borderX = center.getX();
+            double borderZ = center.getZ();
+            double halfSize = border.getSize() / 2;
+            double playerX = player.getX();
+            double playerY = player.getY();
+            double playerZ = player.getZ();
+            double xv = playerX > borderX ? 1 : -1;
+            double zv = playerZ > borderZ ? 1 : -1;
+            double lineLength = 20;
+
+
+            if (Math.abs(borderX + xv * halfSize - playerX) < 30) {
+                Location p1 = new Location(center.getWorld(), center.getX() + halfSize * xv, playerY, Math.min(playerZ + lineLength, borderZ + halfSize));
+                Location p2 = new Location(center.getWorld(), center.getX() + halfSize * xv, playerY, Math.max(playerZ - lineLength, borderZ - halfSize));
+                borderMultiLine(p1, p2, playerY, player);
+            }
+            if (Math.abs(borderZ + zv * halfSize - playerZ) < 30) {
+                Location p1 = new Location(center.getWorld(), Math.min(playerX + lineLength, borderX + halfSize), playerY, center.getZ() + halfSize * zv);
+                Location p2 = new Location(center.getWorld(), Math.max(playerX - lineLength, borderX - halfSize), playerY, center.getZ() + halfSize * zv);
+                borderMultiLine(p1, p2, playerY, player);
+            }
+        }
+    }
+
+    private void spawnBorderParticle(Location center, double size, double y, Player player) {
+
+        Location p1 = center.clone().add(size/2, 0, size/2);
+        p1.setY(y);
+        Location p2 = center.clone().add(-size/2, 0, size/2);
+        p2.setY(y);
+        Location p3 = center.clone().add(-size/2, 0, -size/2);
+        p3.setY(y);
+        Location p4 = center.clone().add(size/2, 0, -size/2);
+        p4.setY(y);
+
+        borderMultiLine(p1, p2, y, player);
+        borderMultiLine(p2, p3, y, player);
+        borderMultiLine(p3, p4, y, player);
+        borderMultiLine(p4, p1, y, player);
+    }
+
+    private void borderMultiLine(Location start, Location end, double y, Player player) {
+        Consumer<Location> particle = location -> {
+            double offset = 0.05;
+            Particle.DUST_COLOR_TRANSITION.builder()
+                    .location(location)
+                    .offset(offset, offset, offset)
+                    .count(1)
+                    .speed(0)
+                    .colorTransition(Color.RED, Color.GRAY)
+                    .receivers(player)
+                    .spawn();
+        };
+
+        for (int i = 0; i < 3; i++) {
+            double newY = Math.round(y) + i;
+
+            Location p1 = start.clone();
+            p1.setY(newY);
+            Location p2 = end.clone();
+            p2.setY(newY);
+            ParticleUtil.spawnParticleLine(p1, p2, 1, particle);
+        }
     }
 }
