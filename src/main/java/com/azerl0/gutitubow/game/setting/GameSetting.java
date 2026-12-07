@@ -1,6 +1,7 @@
-package com.azerl0.gutitubow.game;
+package com.azerl0.gutitubow.game.setting;
 
 import com.azerl0.gutitubow.ability.AbilityType;
+import com.azerl0.gutitubow.game.GutitubowGameMode;
 import com.azerl0.gutitubow.gameevent.GameEventController;
 import com.azerl0.gutitubow.gui.guis.AbilityDisableGUI;
 import org.jetbrains.annotations.NotNull;
@@ -11,12 +12,12 @@ import java.util.Set;
 
 public class GameSetting {
     private GutitubowGameMode gameMode = GutitubowGameMode.SOLO;
-    private double defaultHealth = 6;
     private int phase0seconds = 15;
     private int carePackageAmount = 3;
     private Set<AbilityType> disabledAbilities = new HashSet<>();
     private final GameEventController gameEventController = new GameEventController();
     private @Nullable AbilityType singleAbility;
+    private final HealthController healthController = new HealthController();
 
     private final AbilityDisableGUI abilityDisableGUI;
 
@@ -31,14 +32,6 @@ public class GameSetting {
     public void setGameMode(@NotNull GutitubowGameMode gameMode) {
         if (this.gameMode == gameMode) return;
         this.gameMode = gameMode;
-    }
-
-    public double getDefaultHealth() {
-        return defaultHealth;
-    }
-
-    public void setDefaultHealth(double health) {
-        this.defaultHealth = health;
     }
 
     public int getPhase0seconds() {
@@ -93,5 +86,9 @@ public class GameSetting {
 
     public void resetSingleAbility() {
         singleAbility = null;
+    }
+
+    public HealthController getHealthController() {
+        return healthController;
     }
 }

@@ -55,7 +55,7 @@ public class LastStandAbility extends Ability {
             }
 
             event.setCancelled(true);
-            double absorptionAmount = context.game().getGameSetting().getDefaultHealth() - 2;
+            double absorptionAmount = context.game().getGameSetting().getHealthController().getHealth(player) - 2;
             Player attacker = event.getDamageSource().getDirectPlayer();
             if (attacker instanceof Player attackPlayer) {
                 absorptionAmount = Objects.requireNonNull(attackPlayer.getAttribute(Attribute.MAX_HEALTH)).getValue() + attackPlayer.getAbsorptionAmount();
@@ -75,7 +75,7 @@ public class LastStandAbility extends Ability {
 
             double health;
             if (context.game().isStarted()) {
-                health = context.game().getGameSetting().getDefaultHealth();
+                health = context.game().getGameSetting().getHealthController().getHealth(player);
             } else {
                 health = 20;
             }

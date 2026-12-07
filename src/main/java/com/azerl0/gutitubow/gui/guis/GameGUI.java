@@ -4,6 +4,7 @@ import com.azerl0.gutitubow.ability.AbilityType;
 import com.azerl0.gutitubow.api.game.Game;
 import com.azerl0.gutitubow.arena.Arena;
 import com.azerl0.gutitubow.game.*;
+import com.azerl0.gutitubow.game.setting.GameSetting;
 import com.azerl0.gutitubow.gui.AbstractGUI;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -146,27 +147,19 @@ public class GameGUI extends AbstractGUI {
     }
 
     private void updateSetDefaultHealthButton() {
-        ItemStack itemStack = getAbstractSimpleButtonItem(Material.APPLE, Component.text("デフォルトの体力"));
-        double health = game.getGameSetting().getDefaultHealth();
+        ItemStack itemStack = getAbstractSimpleButtonItem(Material.APPLE, Component.text("体力設定"));
         ItemMeta meta = itemStack.getItemMeta();
         meta.lore(List.of(
-                Component.text("§r§7現在の体力 - §c♥§7x" + (int) health / 2),
-                Component.text("§r§7[左クリック] デフォルトの体力を §c♥§7x1 増やす"),
-                Component.text("§r§7[右クリック] デフォルトの体力を §c♥§7x1 減らす")
+                Component.text("§r§7[クリック] 体力設定のGUIを開きます")
         ));
-        itemStack.setAmount((int) health / 2);
         itemStack.setItemMeta(meta);
 
-        addButton(DEFAULT_HEALTH_BUTTON_SLOT, itemStack, this::clickDefaultHealthButton);
+        addButton(DEFAULT_HEALTH_BUTTON_SLOT, itemStack, event -> {
+            if (!(event.getWhoClicked() instanceof Player clicker)) return;
+            game.getGameSetting().getHealthController().getGui().open(clicker);
+        });
     }
 
-    private void clickDefaultHealthButton(InventoryClickEvent event) {
-        double currentHealth = game.getGameSetting().getDefaultHealth();
-        double add = event.getClick() == ClickType.LEFT ? 2 : -2;
-        double newHealth = Math.max(2, currentHealth + add);
-        game.getGameSetting().setDefaultHealth(newHealth);
-        updateSetDefaultHealthButton();
-    }
 
     private void updatePhase0SecondsButton() {
         ItemStack itemStack = getAbstractSimpleButtonItem(Material.BELL, Component.text("フェーズ0 待機時間"));

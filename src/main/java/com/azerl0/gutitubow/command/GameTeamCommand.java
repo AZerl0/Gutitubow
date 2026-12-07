@@ -1,7 +1,7 @@
 package com.azerl0.gutitubow.command;
 
 import com.azerl0.gutitubow.Gutitubow;
-import com.azerl0.gutitubow.game.SpectatorManager;
+import com.azerl0.gutitubow.game.setting.SpectatorManager;
 import com.azerl0.gutitubow.gameplayer.GamePlayer;
 import com.azerl0.gutitubow.team.GameTeam;
 import com.azerl0.gutitubow.team.TeamManager;
@@ -14,7 +14,6 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import java.util.List;
-import java.util.UUID;
 
 import static io.papermc.paper.command.brigadier.Commands.argument;
 import static io.papermc.paper.command.brigadier.Commands.literal;

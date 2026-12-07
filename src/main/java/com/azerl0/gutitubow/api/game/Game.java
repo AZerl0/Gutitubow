@@ -4,6 +4,8 @@ import com.azerl0.gutitubow.GutitubowManagers;
 import com.azerl0.gutitubow.arena.Arena;
 import com.azerl0.gutitubow.damage.DamageSource;
 import com.azerl0.gutitubow.game.*;
+import com.azerl0.gutitubow.game.setting.GameSetting;
+import com.azerl0.gutitubow.game.setting.SpectatorManager;
 import com.azerl0.gutitubow.gamemap.GameMap;
 import com.azerl0.gutitubow.gamemap.MapRepairManager;
 import com.azerl0.gutitubow.gameplayer.GamePlayer;

@@ -28,7 +28,7 @@ public class PredationAbility extends Ability {
     protected void onReset() {
         Player player = getPlayer();
         if (player == null) return;
-        double maxHealth = context.game().isStarted() ? context.game().getGameSetting().getDefaultHealth() : 20;
+        double maxHealth = context.game().isStarted() ? context.game().getGameSetting().getHealthController().getHealth(player) : 20;
         Objects.requireNonNull(player.getAttribute(Attribute.MAX_HEALTH)).setBaseValue(maxHealth);
     }
 

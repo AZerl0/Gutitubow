@@ -1,4 +1,4 @@
-package com.azerl0.gutitubow.game;
+package com.azerl0.gutitubow.game.setting;
 
 import com.azerl0.gutitubow.gui.guis.SpectatorsGUI;
 import org.bukkit.entity.Player;

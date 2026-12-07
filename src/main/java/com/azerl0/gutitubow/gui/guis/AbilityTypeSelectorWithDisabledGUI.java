@@ -1,7 +1,7 @@
 package com.azerl0.gutitubow.gui.guis;
 
 import com.azerl0.gutitubow.ability.AbilityType;
-import com.azerl0.gutitubow.game.GameSetting;
+import com.azerl0.gutitubow.game.setting.GameSetting;
 import com.azerl0.gutitubow.gui.AbstractAbilitiesGUI;
 import com.azerl0.gutitubow.gui.guis.record.AbilityTypeSelectorWithDisabledRecord;
 import net.kyori.adventure.text.Component;

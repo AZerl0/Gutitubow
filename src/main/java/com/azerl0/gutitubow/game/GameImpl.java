@@ -12,10 +12,11 @@ import com.azerl0.gutitubow.data.item.GutitubowItem;
 import com.azerl0.gutitubow.debug.DebugManager;
 import com.azerl0.gutitubow.event.gameplayer.GamePlayerDeathEvent;
 import com.azerl0.gutitubow.event.gameplayer.GamePlayerWinEvent;
+import com.azerl0.gutitubow.game.setting.GameSetting;
+import com.azerl0.gutitubow.game.setting.SpectatorManager;
 import com.azerl0.gutitubow.gui.guis.GameGUI;
 import com.azerl0.gutitubow.gui.guis.GameMapSelectorGUI;
 import com.azerl0.gutitubow.manager.LogManager;
-import com.azerl0.gutitubow.profiler.Profile;
 import com.azerl0.gutitubow.profiler.ProfileChangeReason;
 import com.azerl0.gutitubow.profiler.ProfileManager;
 import com.azerl0.gutitubow.scoreboard.PlayerBoard;
@@ -318,8 +319,9 @@ public class GameImpl implements Game {
             Player player = gamePlayer.getPlayer();
             if (player == null || !player.isOnline()) continue;
             alivePlayers.add(gamePlayer);
-            Objects.requireNonNull(player.getAttribute(Attribute.MAX_HEALTH)).setBaseValue(gameSetting.getDefaultHealth());
-            player.setHealth(gameSetting.getDefaultHealth());
+            double health = gameSetting.getHealthController().getHealth(player);
+            Objects.requireNonNull(player.getAttribute(Attribute.MAX_HEALTH)).setBaseValue(health);
+            player.setHealth(health);
             if (!debugManager.isNoStartTeleport()) {
                 Location location = MathUtil.randomLocation(gameMap.getCenter(), gameMap.getSize() - 30 * 2);
                 location.setWorld(arena.getWorld());

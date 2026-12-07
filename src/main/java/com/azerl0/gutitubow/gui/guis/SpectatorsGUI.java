@@ -1,6 +1,6 @@
 package com.azerl0.gutitubow.gui.guis;
 
-import com.azerl0.gutitubow.game.SpectatorManager;
+import com.azerl0.gutitubow.game.setting.SpectatorManager;
 import com.azerl0.gutitubow.gui.AbstractGUI;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.UUID;
 
 public class SpectatorsGUI extends AbstractGUI {
-    private SpectatorManager spectatorManager;
+    private final SpectatorManager spectatorManager;
 
     public SpectatorsGUI(SpectatorManager spectatorManager) {
         super(54, Component.text("観戦者"));
@@ -58,8 +58,6 @@ public class SpectatorsGUI extends AbstractGUI {
                 Component.text("[クリック] このプレイヤーを観戦者から削除").decoration(TextDecoration.ITALIC, false).color(NamedTextColor.GRAY)
         ));
         itemStack.setItemMeta(meta);
-        addButton(getEmptySlot(), itemStack, event -> {
-            spectatorManager.removePlayer(player);
-        });
+        addButton(getEmptySlot(), itemStack, _ -> spectatorManager.removePlayer(player));
     }
 }
