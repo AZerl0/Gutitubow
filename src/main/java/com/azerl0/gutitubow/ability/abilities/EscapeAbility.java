@@ -13,14 +13,14 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 
 
 public class EscapeAbility extends Ability {
-    private BukkitTask escapeTask = null;
+    private boolean isEscaping = false;
+    private final int ESCAPE_FINISH_GRACE = 10;
+    private int escapeFinishGraceTick = 0;
 
     public EscapeAbility(AbilityContext context) {
         super(context);
@@ -58,19 +58,41 @@ public class EscapeAbility extends Ability {
 
     }
 
+    @Override
+    protected void onTick() {
+        if (isEscaping) {
+            Player player = getPlayer();
+            if (player == null) return;
+
+            if (escapeFinishGraceTick > 0) {
+                escapeFinishGraceTick--;
+                player.setGliding(true);
+            } else {
+
+                if (!player.isGliding()) {
+                    resetEscape();
+                }
+            }
+        }
+    }
+
     private void escape() {
-        if (escapeTask != null && !escapeTask.isCancelled()) return;
-        Location location = getPlayer().getLocation();
-        World world = getPlayer().getWorld();
+        Player player = getPlayer();
+        if (player == null) return;
+
+        isEscaping = true;
+        escapeFinishGraceTick = ESCAPE_FINISH_GRACE;
+        Location location = player.getLocation();
+        World world = player.getWorld();
 
         ItemStack elytra = ItemStack.of(Material.ELYTRA);
         ItemMeta meta = elytra.getItemMeta();
         meta.addEnchant(Enchantment.BINDING_CURSE, 1, true);
         meta.setUnbreakable(true);
         elytra.setItemMeta(meta);
-        getPlayer().getInventory().setChestplate(elytra);
+        player.getInventory().setChestplate(elytra);
 
-        getPlayer().setVelocity(new Vector(0.0, 4.0, 0.0));
+        player.setVelocity(new Vector(0.0, 4.0, 0.0));
 
         Title title = Title.title(
                 Component.text("⚠").color(NamedTextColor.YELLOW)
@@ -84,35 +106,24 @@ public class EscapeAbility extends Ability {
                         java.time.Duration.ofMillis(500)
                 )
         );
-        getPlayer().showTitle(title);
+        player.showTitle(title);
         world.playSound(location, Sound.ENTITY_GENERIC_EXPLODE, 0.8f, 1.0f);
+        world.playSound(player, Sound.ENTITY_GENERIC_EXPLODE, 0.8f, 1.0f);
 
         world.spawnParticle(
                 Particle.EXPLOSION,
-                location, 1);
-
-
-        escapeTask = new BukkitRunnable() {
-            private boolean startedGliding = false;
-
-            @Override
-            public void run() {
-                if (getPlayer().isGliding()) {
-                    startedGliding = true;
-                    return;
-                }
-                if (startedGliding) {
-                    resetEscape();
-                }
-                getPlayer().setGliding(true);
-            }
-        }.runTaskTimer(context.gutitubow(), 1L, 1L);
+                location,
+                1
+        );
     }
 
 
     private void resetEscape() {
-        getPlayer().getInventory().setChestplate(ItemStack.of(Material.AIR));
-        if (escapeTask != null) escapeTask.cancel();
-        escapeTask = null;
+        isEscaping = false;
+
+        Player player = getPlayer();
+        if (player == null) return;
+
+        player.getInventory().setChestplate(ItemStack.of(Material.AIR));
     }
 }
