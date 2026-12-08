@@ -44,6 +44,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.potion.PotionEffect;
@@ -654,6 +655,7 @@ public class GameImpl implements Game {
                         player.showPlayer(gutitubow, target);
                     }
                 }
+                if (player.getInventory().getChestplate().getType() == Material.ELYTRA) player.getInventory().setChestplate(ItemStack.of(Material.AIR));
             }
 
             if (gamePhase.getPhaseNumber() >= 1 && gamePhase.getPhaseNumber() <= 5 && isShrinking()) {
