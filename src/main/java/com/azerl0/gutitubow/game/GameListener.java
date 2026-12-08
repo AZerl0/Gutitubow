@@ -138,6 +138,7 @@ public class GameListener implements Listener {
 
                 DamageSource damageSource = DamageSource.builder(GutitubowDamageType.ARROW_SHOT)
                         .directPlayer(shooterPlayer)
+                        .entity(arrow)
                         .damageLocation(event.getEntity().getLocation())
                         .distance(distance)
                         .build();

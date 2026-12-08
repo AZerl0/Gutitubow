@@ -1,6 +1,7 @@
 package com.azerl0.gutitubow.damage;
 
 import org.bukkit.Location;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -8,12 +9,14 @@ import org.jetbrains.annotations.Nullable;
 public class DamageSource {
     private final GutitubowDamageType damageType;
     private final Player directPlayer;
+    private final Entity entity;
     private final @Nullable Location damageLocation;
     private final double distance;
 
-    public DamageSource(final @NotNull GutitubowDamageType damageType, Player directPlayer, @Nullable Location damageLocation, double distance) {
+    public DamageSource(final @NotNull GutitubowDamageType damageType, Player directPlayer, Entity entity, @Nullable Location damageLocation, double distance) {
         this.damageType = damageType;
         this.directPlayer = directPlayer;
+        this.entity = entity;
         this.damageLocation = damageLocation;
         this.distance = distance;
     }
@@ -21,6 +24,7 @@ public class DamageSource {
     public static class DamageSourceBuilder {
         private final GutitubowDamageType damageType;
         private Player directPlayer;
+        private Entity entity;
         private Location damageLocation;
         private double distance;
 
@@ -30,6 +34,11 @@ public class DamageSource {
 
         public DamageSourceBuilder directPlayer(@Nullable final Player directPlayer) {
             this.directPlayer = directPlayer;
+            return this;
+        }
+
+        public DamageSourceBuilder entity(@Nullable final Entity entity) {
+            this.entity = entity;
             return this;
         }
 
@@ -44,7 +53,7 @@ public class DamageSource {
         }
 
         public DamageSource build() {
-            return new DamageSource(damageType, directPlayer, damageLocation, distance);
+            return new DamageSource(damageType, directPlayer, entity, damageLocation, distance);
         }
 
     }
@@ -67,5 +76,9 @@ public class DamageSource {
 
     public @Nullable Player getDirectPlayer() {
         return directPlayer;
+    }
+
+    public @Nullable Entity getEntity() {
+        return entity;
     }
 }

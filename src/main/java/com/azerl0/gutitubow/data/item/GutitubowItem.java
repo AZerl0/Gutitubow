@@ -911,4 +911,24 @@ public class GutitubowItem {
         itemStack.setItemMeta(meta);
         ABILITY_ICON_MINDSEYE = itemStack.clone();
     }
+
+    public static final ItemStack ABILITY_ICON_SHOTGUN;
+    static {
+        ItemStack itemStack = new ItemStack(Material.FIREWORK_STAR);
+
+        ItemMeta meta = itemStack.getItemMeta();
+        meta.lore(List.of(
+                Component.text("§6「散弾」は、一粒で五度おいしい能力。"),
+
+                Component.text("§f弓矢を放つと、1本だったはずのやが5本飛んでいく。"),
+                Component.text("§f中央以外の矢のダメージは♡0.5"),
+                Component.text("§fアバウトな感じのAIMでも当てやすい。"),
+                Component.empty(),
+                Component.text("§7操作"),
+                Component.text("§7[弓を引いて放つ] - 扇状に5本の矢を発射")
+        ));
+
+        itemStack.setItemMeta(meta);
+        ABILITY_ICON_SHOTGUN = itemStack.clone();
+    }
 }

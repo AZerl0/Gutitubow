@@ -191,6 +191,7 @@ public final class Gutitubow extends JavaPlugin {
         AbilityRegistry.register(AbilityType.GRAVITY, GravityAbility::new);
         AbilityRegistry.register(AbilityType.INVERSION, InversionAbility::new);
         AbilityRegistry.register(AbilityType.ERASURE, ErasureAbility::new);
+        AbilityRegistry.register(AbilityType.SHOTGUN, ShotgunAbility::new);
         AbilityRegistry.register(AbilityType.MINDSEYE, MindsEyeAbility::new);
     }
 

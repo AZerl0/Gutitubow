@@ -49,6 +49,7 @@ public enum AbilityType {
     GRAVITY(Component.text("引力"), GutitubowItem.ABILITY_ICON_GRAVITY),
     INVERSION(Component.text("反転"), GutitubowItem.ABILITY_ICON_INVERSION),
     ERASURE(Component.text("抹消"), GutitubowItem.ABILITY_ICON_ERASURE),
+    SHOTGUN(Component.text("散弾"), GutitubowItem.ABILITY_ICON_SHOTGUN),
     MINDSEYE(Component.text("心眼"), GutitubowItem.ABILITY_ICON_MINDSEYE);
 
     private final Component name;

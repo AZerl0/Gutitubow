@@ -90,6 +90,7 @@ public class GamePlayerShootEvent extends Event implements Cancellable {
         FLASH,
         GRAPPLING_HOOK,
         INVERSION_BALL,
+        SHOTGUN,
         CONTROL_EVENT,
         SHOT_BOW_EVENT
     }
