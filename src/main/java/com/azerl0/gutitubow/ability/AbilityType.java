@@ -48,7 +48,8 @@ public enum AbilityType {
     SWAP(Component.text("交換"), GutitubowItem.ABILITY_ICON_SWAP),
     GRAVITY(Component.text("引力"), GutitubowItem.ABILITY_ICON_GRAVITY),
     INVERSION(Component.text("反転"), GutitubowItem.ABILITY_ICON_INVERSION),
-    ERASURE(Component.text("抹消"), GutitubowItem.ABILITY_ICON_ERASURE);
+    ERASURE(Component.text("抹消"), GutitubowItem.ABILITY_ICON_ERASURE),
+    MINDSEYE(Component.text("心眼"), GutitubowItem.ABILITY_ICON_MINDSEYE);
 
     private final Component name;
     private final ItemStack displayItem;

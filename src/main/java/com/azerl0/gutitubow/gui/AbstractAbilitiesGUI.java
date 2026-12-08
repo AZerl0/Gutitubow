@@ -52,6 +52,7 @@ public class AbstractAbilitiesGUI extends AbstractGUI {
         addAbilityButton(AbilityType.GRAVITY);
         addAbilityButton(AbilityType.INVERSION);
         addAbilityButton(AbilityType.ERASURE);
+        addAbilityButton(AbilityType.MINDSEYE);
     }
 
     public void addAbilityButton(AbilityType type) {

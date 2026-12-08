@@ -892,4 +892,23 @@ public class GutitubowItem {
         itemStack.setItemMeta(meta);
         ABILITY_ICON_ERASURE = itemStack.clone();
     }
+
+    public static final ItemStack ABILITY_ICON_MINDSEYE;
+    static {
+        ItemStack itemStack = new ItemStack(Material.SCULK_SENSOR);
+
+        ItemMeta meta = itemStack.getItemMeta();
+        meta.lore(List.of(
+                Component.text("§6「心眼」は、少なくとも近場だけは完全に見通す能力。"),
+
+                Component.text("§f自分の周囲16m以内に敵プレイヤーが侵入したとき、通知音が鳴る。"),
+                Component.text("§fまた、周囲16m以内の敵プレイヤーの位置が常にわかる。"),
+                Component.empty(),
+                Component.text("§7操作"),
+                Component.text("§7 なし")
+        ));
+
+        itemStack.setItemMeta(meta);
+        ABILITY_ICON_MINDSEYE = itemStack.clone();
+    }
 }
