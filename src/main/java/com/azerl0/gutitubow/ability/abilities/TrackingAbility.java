@@ -12,8 +12,6 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.scheduler.BukkitTask;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -23,7 +21,6 @@ import java.util.UUID;
 
 public class TrackingAbility extends Ability {
     private final Set<UUID> trackingPlayers = new HashSet<>();
-    private BukkitTask trackingTask;
 
     public TrackingAbility(AbilityContext context) {
         super(context);
@@ -36,8 +33,6 @@ public class TrackingAbility extends Ability {
 
     @Override
     protected void onReset() {
-        if (trackingTask != null) trackingTask.cancel();
-        trackingTask = null;
 
         Player player = getPlayer();
         if (player == null) return;
@@ -68,7 +63,8 @@ public class TrackingAbility extends Ability {
         }
     }
 
-    public void onTracking() {
+    @Override
+    protected void onTick() {
         Player player = getPlayer();
         if (player == null) return;
 
@@ -95,15 +91,6 @@ public class TrackingAbility extends Ability {
         trackingPlayers.add(trackingPlayer.getUniqueId());
         context.glowManager().setGlowColor(player, trackingPlayer, NamedTextColor.RED);
         context.glowManager().addGlow(player, trackingPlayer);
-
-        if (trackingTask != null && !trackingTask.isCancelled()) return;
-
-        trackingTask = new BukkitRunnable() {
-            @Override
-            public void run() {
-                onTracking();
-            }
-        }.runTaskTimer(context.gutitubow(), 0L, 1L);
     }
 
     private void removeTrackingPlayer(@NotNull Player trackingPlayer) {
