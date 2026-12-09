@@ -60,6 +60,7 @@ public class MindsEyeAbility extends Ability {
         }
         if (context.game().isStarted() && context.game().getPhase() == GamePhase.PHASE0) return;
         if (player.getGameMode() == GameMode.SPECTATOR) return;
+        if (isErasing()) return;
         for (Player nearPlayer : player.getLocation().getNearbyPlayers(16.0)) {
             if (context.game().isTeammate(player, nearPlayer)) continue;
             if (detectingPlayers.contains(nearPlayer.getUniqueId())) continue;
