@@ -30,6 +30,10 @@ public class CrashAbility extends Ability {
     public void onLand(EntityLandEvent event) {
         if (hasCompassCooldown()) return;
         if (event.getFallDistance() < 4) return;
+        if (isErasing()) {
+            onErasureEffect();
+            return;
+        }
 
         double r = MathUtil.getLerp(event.getFallDistance(), 4.0, 15.0, 2.0, 8.0);
         int duration = (int) MathUtil.getLerp(event.getFallDistance(), 4.0, 15.0, 50, 110);
