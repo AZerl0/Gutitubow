@@ -3,6 +3,7 @@ package com.azerl0.gutitubow.ability.abilities;
 import com.azerl0.gutitubow.ability.Ability;
 import com.azerl0.gutitubow.ability.AbilityContext;
 import com.azerl0.gutitubow.ability.AbilityType;
+import com.azerl0.gutitubow.game.GamePhase;
 import com.azerl0.gutitubow.gameplayer.GamePlayer;
 import com.azerl0.gutitubow.util.MathUtil;
 import io.papermc.paper.event.entity.EntityLandEvent;
@@ -30,6 +31,7 @@ public class CrashAbility extends Ability {
     public void onLand(EntityLandEvent event) {
         if (hasCompassCooldown()) return;
         if (event.getFallDistance() < 4) return;
+        if (context.game().isStarted() && context.game().getPhase() == GamePhase.PHASE0) return;
         if (isErasing()) {
             erasureEffect();
             return;
