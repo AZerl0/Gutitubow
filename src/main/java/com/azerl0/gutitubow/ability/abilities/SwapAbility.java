@@ -47,7 +47,7 @@ public class SwapAbility extends Ability {
             return;
         }
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
         if (trySwap()) {

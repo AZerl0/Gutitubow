@@ -52,7 +52,7 @@ public class TeleportAbility extends Ability {
         if (player == null) return;
         if (hasCompassCooldown()) return;
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
 
@@ -77,7 +77,7 @@ public class TeleportAbility extends Ability {
         Player player = getPlayer();
         if (player == null) return;
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
 

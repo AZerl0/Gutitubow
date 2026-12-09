@@ -52,7 +52,7 @@ public class ShieldAbility extends Ability {
         if (event.isSneaking()) {
             if (!shield.isBlocking() && shield.getHealth() > 0 && player.getGameMode() != GameMode.SPECTATOR&& !hasCompassCooldown()) {
                 if (isErasing()) {
-                    onErasureEffect();
+                    erasureEffect();
                     return;
                 }
                 shield.raise();

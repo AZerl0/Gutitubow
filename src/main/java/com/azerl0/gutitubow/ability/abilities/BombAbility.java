@@ -45,7 +45,7 @@ public class BombAbility extends Ability {
 
         if (lastShootArrow == null) return;
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
         if (lastShootArrow.isValid()) {

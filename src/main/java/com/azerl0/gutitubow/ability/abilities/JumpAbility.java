@@ -70,7 +70,7 @@ public class JumpAbility extends Ability {
         }
 
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             event.setCancelled(true);
             return;
         }

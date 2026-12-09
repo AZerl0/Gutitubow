@@ -51,7 +51,7 @@ public class EscapeAbility extends Ability {
                 type == GutitubowDamageType.RICOCHET_BLAST)) return;
         if (!player.isSneaking()) return;
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
         escape();

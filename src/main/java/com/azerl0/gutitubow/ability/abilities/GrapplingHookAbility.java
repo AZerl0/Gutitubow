@@ -45,7 +45,7 @@ public class GrapplingHookAbility extends Ability {
     public void onPlayerLeftClickBow(PlayerInteractEvent event) {
         if (hasCompassCooldown()) return;
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
 

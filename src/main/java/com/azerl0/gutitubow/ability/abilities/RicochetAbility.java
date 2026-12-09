@@ -45,7 +45,7 @@ public class RicochetAbility extends Ability {
     @Override
     public void onGamePlayerShoot(GamePlayerShootEvent event) {
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
 

@@ -70,7 +70,7 @@ public class InversionAbility extends Ability {
                 return;
             }
             if (isErasing()) {
-                onErasureEffect();
+                erasureEffect();
                 return;
             }
 
@@ -81,7 +81,7 @@ public class InversionAbility extends Ability {
         } else {
             if (stock <= 0) return;
             if (isErasing()) {
-                onErasureEffect();
+                erasureEffect();
                 return;
             }
             tryInversion();

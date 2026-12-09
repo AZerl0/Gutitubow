@@ -84,7 +84,7 @@ public class CopyAbility extends Ability {
         Player player = getPlayer();
         if (player == null) return;
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
         if (event.getEntity() instanceof Player target && player.getInventory().getItemInMainHand().getType() != Material.BOW) {

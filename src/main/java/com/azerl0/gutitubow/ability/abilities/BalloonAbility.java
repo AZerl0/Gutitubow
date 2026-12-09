@@ -56,7 +56,7 @@ public class BalloonAbility extends Ability {
             } else {
                 if (canSummon) {
                     if (isErasing()) {
-                        onErasureEffect();
+                        erasureEffect();
                     } else {
                         sendOutGhast(player);
                     }
@@ -72,7 +72,7 @@ public class BalloonAbility extends Ability {
                 player.sendMessage(Component.text("まだクールダウン中です！").color(NamedTextColor.RED));
             } else {
                 if (isErasing()) {
-                    onErasureEffect();
+                    erasureEffect();
                 } else {
                     recallGhast();
                 }

@@ -34,7 +34,7 @@ public class FlashAbility extends Ability {
     @Override
     public void onPlayerLeftClickBow(PlayerInteractEvent event) {
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
         if (!hasCompassCooldown()) {

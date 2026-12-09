@@ -59,7 +59,7 @@ public class EchoAbility extends Ability {
         if (player == null) return;
         if (hasCompassCooldown()) return;
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
         timeLeap();

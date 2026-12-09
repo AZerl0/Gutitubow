@@ -51,7 +51,7 @@ public class SnipeAbility extends Ability {
         if (event.getShootReason() == GamePlayerShootEvent.ShootReason.SNIPE) return;
 
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
         snipe(event.getDirection());
@@ -67,7 +67,7 @@ public class SnipeAbility extends Ability {
         if (player.getActiveItemHand() == EquipmentSlot.OFF_HAND) return;
         if (player.hasCooldown(Material.SPYGLASS)) return;
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
 

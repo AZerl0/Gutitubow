@@ -60,7 +60,7 @@ public class BarrierAbility extends Ability {
 
         if (barrierStack <= 0 || hasCompassCooldown()) return;
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
         placeBarrier();

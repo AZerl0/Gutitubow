@@ -50,7 +50,7 @@ public class LastStandAbility extends Ability {
         if (player == null) return;
         if (!isActive && event.getDamageSource().getDamageType() != GutitubowDamageType.FAILED_LAST_STAND) {
             if (isErasing()) {
-                onErasureEffect();
+                erasureEffect();
                 return;
             }
 

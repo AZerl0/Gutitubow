@@ -60,7 +60,7 @@ public class ErasureAbility extends Ability {
                 return;
             }
             if (isErasing()) {
-                onErasureEffect();
+                erasureEffect();
                 return;
             }
             activateErasing();

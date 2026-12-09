@@ -51,7 +51,7 @@ public class MedusaAbility extends Ability {
     @Override
     public void onPlayerLeftClickBow(PlayerInteractEvent event) {
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
         Player player = getPlayer();

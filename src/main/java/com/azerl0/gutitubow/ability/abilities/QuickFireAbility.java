@@ -47,7 +47,7 @@ public class QuickFireAbility extends Ability {
         GamePlayer gamePlayer = context.game().getGamePlayer(player);
         if (gamePlayer.getArrowAmount() == 0) return;
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
         quickShot(player);

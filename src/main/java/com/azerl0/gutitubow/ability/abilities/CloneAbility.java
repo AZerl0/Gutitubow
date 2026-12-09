@@ -62,7 +62,7 @@ public class CloneAbility extends Ability {
         if (cloneStock <= 0) return;
 
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
 

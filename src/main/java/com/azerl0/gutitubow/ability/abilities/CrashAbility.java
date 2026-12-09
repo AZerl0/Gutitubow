@@ -31,7 +31,7 @@ public class CrashAbility extends Ability {
         if (hasCompassCooldown()) return;
         if (event.getFallDistance() < 4) return;
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
 

@@ -128,7 +128,7 @@ public abstract class Ability {
         return gamePlayer.isErasing();
     }
 
-    protected void onErasureEffect() {
+    protected void erasureEffect() {
         Player player = getPlayer();
         if (player == null) return;
 

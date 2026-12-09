@@ -42,7 +42,7 @@ public class ControlAbility extends Ability {
     public void onGamePlayerShoot(GamePlayerShootEvent event) {
         if (event.isCancelled()) return;
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
         if (event.getProjectile() == null) return;
@@ -83,7 +83,7 @@ public class ControlAbility extends Ability {
         int cooldown = event.getPlayer().getCooldown(event.getPlayer().getInventory().getItemInMainHand());
         if (cooldown != 0) return;
         if (isErasing()) {
-            onErasureEffect();
+            erasureEffect();
             return;
         }
         collectArrow(event.getPlayer());
