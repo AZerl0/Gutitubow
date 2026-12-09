@@ -18,6 +18,8 @@ import net.kyori.adventure.title.Title;
 import net.kyori.adventure.title.TitlePart;
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -56,8 +58,9 @@ public class GamePlayer {
     private int sneakingTick = 0;
     private int revivingTick = 0;
     private int compassTeleportingTick = 0;
-    private int remainedFlashTick;
+    private int remainedFlashTick = 0;
     private int remainedErasureTick = 0;
+    private int remainedStunTick = 0;
 
 
     public GamePlayer(Gutitubow gutitubow, Player player, Game game) {
@@ -73,7 +76,6 @@ public class GamePlayer {
         firstElytraFlag = false;
         gutitubowArrowItemKey = new NamespacedKey(this.gutitubow, "gutitubow.arrow");
         this.playerBoard = game.getPlayerBoard(this);
-        this.remainedFlashTick = 0;
     }
 
     @Nullable
@@ -334,10 +336,40 @@ public class GamePlayer {
         return remainedErasureTick > 0;
     }
 
+    public void setStunTick(int tick) {
+        remainedStunTick = tick;
+        Player player = getPlayer();
+        if (player == null) return;
+        if (tick > 0) {
+            PotionEffect nausea = new PotionEffect(PotionEffectType.NAUSEA, tick, 0, true);
+            PotionEffect slow = new PotionEffect(PotionEffectType.SLOWNESS, tick, 2, true);
+            player.addPotionEffect(nausea);
+            player.addPotionEffect(slow);
+            AttributeInstance instance = player.getAttribute(Attribute.JUMP_STRENGTH);
+            if (instance != null) {
+                AttributeModifier modifier = new AttributeModifier(
+                        new NamespacedKey(gutitubow, "stun"),
+                        -1.0,
+                        AttributeModifier.Operation.ADD_SCALAR
+                );
+                instance.addModifier(modifier);
+            }
+        }
+    }
+
     protected void tick() {
         Player player = getPlayer();
         updateBorderOutside();
-        updateArrow();
+
+        // arrow
+        if (getArrowAmount() < getMaxArrowStackSize()) {
+            arrowReloadProgressTick++;
+
+            if (arrowReloadProgressTick >= getArrowReloadTick()) {
+                arrowReloadProgressTick = 0;
+                addArrow(1);
+            }
+        }
 
         if (player != null) {
             // Sneak
@@ -379,6 +411,22 @@ public class GamePlayer {
                 );
             }
 
+            if (remainedStunTick > 0) {
+                remainedStunTick--;
+                if (remainedStunTick == 0) {
+                    PlayerUtil.removeAttributeModifier(player, Attribute.JUMP_STRENGTH, new NamespacedKey(gutitubow, "stun"));
+                }
+
+                if (remainedStunTick > 20) {
+                    PostEffectUtil.applyGrayEffect(player, 1.0f);
+                    PostEffectUtil.applyDistortionEffect(player, 0.5f);
+                } else {
+                    float strength = remainedStunTick / 20.0f;
+                    PostEffectUtil.applyDistortionEffect(player, strength / 2);
+                    PostEffectUtil.applyGrayEffect(player, strength);
+                }
+            }
+
             if (remainedErasureTick > 0) {
                 remainedErasureTick--;
             }
@@ -397,16 +445,6 @@ public class GamePlayer {
         }
     }
 
-    private void updateArrow() {
-        if (getArrowAmount() < getMaxArrowStackSize()) {
-            arrowReloadProgressTick++;
-
-            if (arrowReloadProgressTick >= getArrowReloadTick()) {
-                arrowReloadProgressTick = 0;
-                addArrow(1);
-            }
-        }
-    }
 
     public void firstElytra() {
         Player player = getPlayer();

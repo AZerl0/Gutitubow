@@ -14,6 +14,7 @@ import com.azerl0.gutitubow.event.gutitubowentity.shield.ShieldRaisingEvent;
 import com.azerl0.gutitubow.util.AdvancementUtil;
 import com.azerl0.gutitubow.util.ItemUtil;
 import com.destroystokyo.paper.event.player.PlayerJumpEvent;
+import io.papermc.paper.event.entity.EntityLandEvent;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.title.Title;
@@ -274,5 +275,11 @@ public class ChangeAbility extends Ability {
 
     @Override
     public void onAnyMannequinGameDamage(MannequinGameDamageEvent event) {
-        if (currentAbility != null) currentAbility.onAnyMannequinGameDamage(event);}
+        if (currentAbility != null) currentAbility.onAnyMannequinGameDamage(event);
+    }
+
+    @Override
+    public void onLand(EntityLandEvent event) {
+        if (currentAbility != null) currentAbility.onLand(event);
+    }
 }

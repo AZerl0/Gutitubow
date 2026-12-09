@@ -10,6 +10,7 @@ import com.azerl0.gutitubow.event.gutitubowentity.shield.ShieldLowerEvent;
 import com.azerl0.gutitubow.event.gutitubowentity.shield.ShieldRaiseEvent;
 import com.azerl0.gutitubow.event.gutitubowentity.shield.ShieldRaisingEvent;
 import com.destroystokyo.paper.event.player.PlayerJumpEvent;
+import io.papermc.paper.event.entity.EntityLandEvent;
 import org.bukkit.Material;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
@@ -274,5 +275,11 @@ public class AbilityListener implements Listener {
         for (Ability ability : abilityManager.getValues()) {
             ability.onAnyMannequinGameDamage(event);
         }
+    }
+
+    @EventHandler
+    public void onLand(EntityLandEvent event) {
+        Ability ability = abilityManager.getAbility(event.getEntity().getUniqueId());
+        if (ability != null) ability.onLand(event);
     }
 }

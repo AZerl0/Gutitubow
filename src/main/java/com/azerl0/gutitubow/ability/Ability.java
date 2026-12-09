@@ -14,6 +14,7 @@ import com.azerl0.gutitubow.event.gutitubowentity.shield.ShieldRaisingEvent;
 import com.azerl0.gutitubow.gameplayer.GamePlayer;
 import com.azerl0.gutitubow.util.PlayerUtil;
 import com.destroystokyo.paper.event.player.PlayerJumpEvent;
+import io.papermc.paper.event.entity.EntityLandEvent;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -206,4 +207,6 @@ public abstract class Ability {
     public void onAdvanceProjectileSetControl(AdvanceProjectileSetControlEvent event) {}
 
     public void onAnyMannequinGameDamage(MannequinGameDamageEvent event) {}
+
+    public void onLand(EntityLandEvent event) {}
 }

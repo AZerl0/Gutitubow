@@ -6,6 +6,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;
 
 import org.bukkit.plugin.Plugin;
@@ -61,8 +62,6 @@ public class PlayerUtil {
         return name.matches("^[a-zA-Z0-9_]{3,16}$");
     }
 
-
-
     public static Component getHealthComponent(@NotNull Player player) {
         Component health = Component.empty();
 
@@ -103,12 +102,16 @@ public class PlayerUtil {
     }
 
     public static boolean canSee(Player player, Player target) {
-
         return canSee(player, target.getLocation()) || canSee(player, target.getEyeLocation());
     }
 
     public static void failEffectWithMessage(Player player, Component message) {
         player.playSound(player, Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
         player.sendMessage(message);
+    }
+
+    public static void removeAttributeModifier(Player player, Attribute attribute, NamespacedKey key) {
+        AttributeInstance instance = player.getAttribute(attribute);
+        if (instance != null) instance.removeModifier(key);
     }
 }

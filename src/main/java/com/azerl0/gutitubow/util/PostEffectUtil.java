@@ -13,6 +13,8 @@ public class PostEffectUtil {
     private static final Map<Float, Key[]> flashCash = new HashMap<>();
     private static final Map<Key, Float> grayEffects = new HashMap<>();
     private static final Map<Float, Key[]> grayCash = new HashMap<>();
+    private static final Map<Key, Float> distortionEffects = new HashMap<>();
+    private static float distortionEffectSize = 0.05f;
 
 
     public static void init() {
@@ -91,6 +93,20 @@ public class PostEffectUtil {
 
     public static void clearGrayEffect(Player player) {
         for (Key key : grayEffects.keySet()) {
+            player.postEffects().remove(key);
+        }
+    }
+
+    public static void applyDistortionEffect(Player player, float strength) {
+        clearDistortionEffect(player);
+        int i = (int) (strength / distortionEffectSize);
+        Key key = Key.key("gutitubow:distortion/" + ((int) (i * distortionEffectSize * 100)));
+        player.postEffects().add(key);
+    }
+
+    public static void clearDistortionEffect(Player player) {
+        for (int i = 0; i < 1 / distortionEffectSize + 1; i++) {
+            Key key = Key.key("gutitubow:distortion/" + ((int) (i * distortionEffectSize * 100)));
             player.postEffects().remove(key);
         }
     }

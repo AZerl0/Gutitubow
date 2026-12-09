@@ -931,4 +931,24 @@ public class GutitubowItem {
         itemStack.setItemMeta(meta);
         ABILITY_ICON_SHOTGUN = itemStack.clone();
     }
+
+    public static final ItemStack ABILITY_ICON_CRASH;
+    static {
+        ItemStack itemStack = new ItemStack(Material.MACE);
+
+        ItemMeta meta = itemStack.getItemMeta();
+        meta.lore(List.of(
+                Component.text("§6「鉄槌」は、戦場に大きな衝撃を起こす能力。"),
+
+                Component.text("§f高所からの着地時に衝撃を起こし、敵を吹き飛ばす。"),
+                Component.text("§f吹き飛ばされた敵は移動と視界に制限を受ける。"),
+                Component.text("§f衝撃の大きさと強さは、落下距離に応じて増大する。"),
+                Component.empty(),
+                Component.text("§7操作"),
+                Component.text("§7[高所から着地] - 着地衝撃")
+        ));
+
+        itemStack.setItemMeta(meta);
+        ABILITY_ICON_CRASH = itemStack.clone();
+    }
 }
