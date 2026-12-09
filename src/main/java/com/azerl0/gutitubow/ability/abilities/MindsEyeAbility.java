@@ -6,6 +6,7 @@ import com.azerl0.gutitubow.ability.AbilityType;
 import com.azerl0.gutitubow.game.GamePhase;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -58,9 +59,11 @@ public class MindsEyeAbility extends Ability {
             }
         }
         if (context.game().isStarted() && context.game().getPhase() == GamePhase.PHASE0) return;
+        if (player.getGameMode() == GameMode.SPECTATOR) return;
         for (Player nearPlayer : player.getLocation().getNearbyPlayers(16.0)) {
             if (context.game().isTeammate(player, nearPlayer)) continue;
             if (detectingPlayers.contains(nearPlayer.getUniqueId())) continue;
+            if (nearPlayer.getGameMode() == GameMode.SPECTATOR) continue;
 
             detectingPlayers.add(nearPlayer.getUniqueId());
             player.playSound(player, Sound.ENTITY_ALLAY_ITEM_THROWN, 1.0f, 1.0f);
