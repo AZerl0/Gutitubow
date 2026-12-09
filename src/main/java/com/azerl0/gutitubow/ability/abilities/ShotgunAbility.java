@@ -27,7 +27,12 @@ public class ShotgunAbility extends Ability {
 
     @Override
     public void onGamePlayerShoot(GamePlayerShootEvent event) {
+        if (event.isCancelled()) return;
         if (event.getShootReason() != GamePlayerShootEvent.ShootReason.DEFAULT) return;
+        if (isErasing()) {
+            erasureEffect();
+            return;
+        }
         Vector baseV = event.getDirection();
         double diff = 15;
         Player player = event.getPlayer();
