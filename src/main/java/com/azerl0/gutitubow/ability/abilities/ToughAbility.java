@@ -14,8 +14,6 @@ import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.scheduler.BukkitTask;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
@@ -23,9 +21,9 @@ import java.util.Set;
 
 public class ToughAbility extends Ability {
     private final int MIN_REG_TICK = 10 * 20;
+    private boolean startedRegeneration = false;
     private int regenerationTick;
     private int regeneratingProgressTick;
-    private BukkitTask regenerationTask;
 
     public ToughAbility(AbilityContext context) {
         super(context);
@@ -55,6 +53,11 @@ public class ToughAbility extends Ability {
     }
 
     @Override
+    protected void onTick() {
+        if (startedRegeneration) regenerating();
+    }
+
+    @Override
     public void onDamage(GamePlayerPreDamageEvent event) {
         Player player = event.getPlayer();
         GutitubowDamageType damageType = event.getDamageSource().getDamageType();
@@ -64,7 +67,7 @@ public class ToughAbility extends Ability {
         double absorption = player.getAbsorptionAmount();
         if (absorption - event.getAmount() > 0.0) return;
         regeneratingProgressTick = 0;
-        startRegeneration();
+        startedRegeneration = true;
     }
 
     @Override
@@ -72,18 +75,6 @@ public class ToughAbility extends Ability {
         if (regenerationTick > MIN_REG_TICK) {
             regenerationTick = regenerationTick - 2 * 20;
         }
-    }
-
-    private void startRegeneration() {
-
-        if (regenerationTask != null && !regenerationTask.isCancelled()) return;
-
-        regenerationTask = new BukkitRunnable() {
-            @Override
-            public void run() {
-                regenerating();
-            }
-        }.runTaskTimer(context.gutitubow(), 0L, 1L);
     }
 
     private void regenerating() {
@@ -125,8 +116,7 @@ public class ToughAbility extends Ability {
     }
 
     private void stopRegeneration() {
-        if (regenerationTask != null) regenerationTask.cancel();
-        regenerationTask = null;
+        startedRegeneration = false;
         Player player = getPlayer();
         if (player == null) return;
         player.sendActionBar(Component.empty());
