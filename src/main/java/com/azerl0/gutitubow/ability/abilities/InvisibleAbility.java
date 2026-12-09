@@ -20,13 +20,11 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.scheduler.BukkitTask;
 import org.jetbrains.annotations.NotNull;
 
 public class InvisibleAbility extends Ability {
-    private BukkitTask invisibleTask;
-    private final int toInvisibleTick = 4 * 20;
+    final int TO_INVISIBLE_TICK = 4 * 20;
+    private boolean isInvisible;
     private int toInvisibleProgressTick;
 
     public InvisibleAbility(AbilityContext context) {
@@ -49,8 +47,11 @@ public class InvisibleAbility extends Ability {
         stopInvisible();
     }
 
-    private boolean isInvisible() {
-        return invisibleTask != null;
+    @Override
+    protected void onTick() {
+        if (isInvisible) {
+            onInvisible();
+        }
     }
 
     @Override
@@ -60,7 +61,7 @@ public class InvisibleAbility extends Ability {
 
     @Override
     public void onSneaking(GamePlayerSneakingEvent event) {
-        if (!isInvisible()) {
+        if (!isInvisible) {
             if (isErasing()) return;
             toInvisible();
         }
@@ -72,14 +73,14 @@ public class InvisibleAbility extends Ability {
     }
 
     private void toInvisible() {
-        if (isInvisible()) return;
+        if (isInvisible) return;
         Player player = getPlayer();
         if (player == null) return;
 
         if (player.getGameMode() == GameMode.SPECTATOR) return;
         toInvisibleProgressTick++;
 
-        if (toInvisibleProgressTick >= toInvisibleTick) {
+        if (toInvisibleProgressTick >= TO_INVISIBLE_TICK) {
             startInvisible();
             return;
         }
@@ -87,7 +88,7 @@ public class InvisibleAbility extends Ability {
         Component subtitle = ComponentUtil.getGaugeComponent(
                 Component.text("§7隠密中... "),
                 toInvisibleProgressTick,
-                toInvisibleTick,
+                TO_INVISIBLE_TICK,
                 NamedTextColor.BLACK,
                 NamedTextColor.GRAY
         );
@@ -107,15 +108,7 @@ public class InvisibleAbility extends Ability {
         if (player == null) return;
 
         player.playSound(player, Sound.ENTITY_PHANTOM_AMBIENT, 1.0f, 1.0f);
-
-        if (invisibleTask != null && !invisibleTask.isCancelled()) return;
-
-        invisibleTask = new BukkitRunnable() {
-            @Override
-            public void run() {
-                updateInvisible();
-            }
-        }.runTaskTimer(context.gutitubow(), 0L, 1L);
+        isInvisible = true;
     }
 
     @Override
@@ -131,17 +124,16 @@ public class InvisibleAbility extends Ability {
 
     @Override
     public void onPlayerRightClickBow(PlayerInteractEvent event) {
-        GamePlayer gamePlayer = context.game().getGamePlayer(getPlayer());
+        GamePlayer gamePlayer = context.game().getGamePlayer(event.getPlayer());
         int arrowAmount = gamePlayer.getArrowAmount();
         if (arrowAmount != 0) stopInvisible();
     }
 
     private void stopInvisible() {
-        if (!isInvisible()) return;
+        if (!isInvisible) return;
         Player player = getPlayer();
-        if (invisibleTask != null) invisibleTask.cancel();
-        invisibleTask = null;
         if (player == null) return;
+
         player.removePotionEffect(PotionEffectType.INVISIBILITY);
         player.removePotionEffect(PotionEffectType.SPEED);
         player.playSound(player, Sound.ENTITY_WITHER_SHOOT, 0.1f, 1.0f);
@@ -158,7 +150,7 @@ public class InvisibleAbility extends Ability {
         player.showTitle(title);
     }
 
-    private void updateInvisible() {
+    private void onInvisible() {
         Player player = getPlayer();
 
         if (player == null) {
