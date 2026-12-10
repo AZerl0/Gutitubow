@@ -124,6 +124,7 @@ public class HealingAbility extends Ability {
                         java.time.Duration.ofMillis(500)
                 ));
         player.showTitle(title);
+        getGamePlayer().healOneHeart();
 
         GutitubowGameMode gameMode = context.game().getGameSetting().getGameMode();
         if (gameMode.isTeamMode()) {
