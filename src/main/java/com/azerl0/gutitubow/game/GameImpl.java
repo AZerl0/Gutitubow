@@ -648,46 +648,49 @@ public class GameImpl implements Game {
                                 .append(Component.text("が始まりました").color(NamedTextColor.GOLD))
                 );
             }
-            if (gamePhase == GamePhase.PHASE1 && !isShrinking()) {
-                for (GamePlayer gamePlayer : players) {
-                    Player target = gamePlayer.getPlayer();
-                    if (target != null) {
-                        player.showPlayer(gutitubow, target);
+
+            if (isThisGamePlaying(player)) {
+                if (gamePhase == GamePhase.PHASE1 && !isShrinking()) {
+                    for (GamePlayer gamePlayer : players) {
+                        Player target = gamePlayer.getPlayer();
+                        if (target != null) {
+                            player.showPlayer(gutitubow, target);
+                        }
+                    }
+                    if (player.getInventory().getChestplate().getType() == Material.ELYTRA) {
+                        player.getInventory().setChestplate(ItemStack.of(Material.AIR));
+                        player.setGliding(false);
                     }
                 }
-                if (player.getInventory().getChestplate().getType() == Material.ELYTRA) {
-                    player.getInventory().setChestplate(ItemStack.of(Material.AIR));
-                    player.setGliding(false);
+                
+                if (gamePhase.getPhaseNumber() >= 1 && gamePhase.getPhaseNumber() <= 5 && isShrinking()) {
+                    if (!isInsideNextSafeArea(player.getLocation())) {
+                        Title title = Title.title(
+                                Component.empty(),
+                                Component.text("セーフエリア外にいる！ コンパスの方向に向かえ！").color(NamedTextColor.DARK_RED),
+                                Title.Times.times(
+                                        java.time.Duration.ofMillis(500),
+                                        java.time.Duration.ofMillis(2000),
+                                        java.time.Duration.ofMillis(500)
+                                )
+                        );
+                        player.showTitle(title);
+                    }
                 }
-            }
 
-            if (gamePhase.getPhaseNumber() >= 1 && gamePhase.getPhaseNumber() <= 5 && isShrinking()) {
-                if (!isInsideNextSafeArea(player.getLocation())) {
-                    Title title = Title.title(
-                            Component.empty(),
-                            Component.text("セーフエリア外にいる！ コンパスの方向に向かえ！").color(NamedTextColor.DARK_RED),
-                            Title.Times.times(
-                                    java.time.Duration.ofMillis(500),
-                                    java.time.Duration.ofMillis(2000),
-                                    java.time.Duration.ofMillis(500)
-                            )
-                    );
-                    player.showTitle(title);
-                }
-            }
-
-            if (gamePhase.getPhaseNumber() >= 1 && gamePhase.getPhaseNumber() <= 5 && !isShrinking()) {
-                if (Objects.requireNonNull(player.getAttribute(Attribute.MAX_HEALTH)).getValue() - player.getHealth() < 2.0) {
-                    player.give(GutitubowItem.RECOVERY_POTION);
-                    player.sendMessage(Component.text("\n[!]").color(NamedTextColor.GOLD)
-                            .append(Component.text("フェーズを生き延びたため、回復ポーションを入手しました。\n").color(NamedTextColor.GREEN))
-                    );
-                } else {
-                    double maxHp = Objects.requireNonNull(player.getAttribute(Attribute.MAX_HEALTH)).getValue();
-                    player.setHealth(Math.min(maxHp, player.getHealth() + 2.0));
-                    player.sendMessage(Component.text("\n[!]").color(NamedTextColor.GOLD)
-                            .append(Component.text("フェーズを生き延びたため、体力が回復しました。\n").color(NamedTextColor.GREEN))
-                    );
+                if (gamePhase.getPhaseNumber() >= 1 && gamePhase.getPhaseNumber() <= 5 && !isShrinking()) {
+                    if (Objects.requireNonNull(player.getAttribute(Attribute.MAX_HEALTH)).getValue() - player.getHealth() < 2.0) {
+                        player.give(GutitubowItem.RECOVERY_POTION);
+                        player.sendMessage(Component.text("\n[!]").color(NamedTextColor.GOLD)
+                                .append(Component.text("フェーズを生き延びたため、回復ポーションを入手しました。\n").color(NamedTextColor.GREEN))
+                        );
+                    } else {
+                        double maxHp = Objects.requireNonNull(player.getAttribute(Attribute.MAX_HEALTH)).getValue();
+                        player.setHealth(Math.min(maxHp, player.getHealth() + 2.0));
+                        player.sendMessage(Component.text("\n[!]").color(NamedTextColor.GOLD)
+                                .append(Component.text("フェーズを生き延びたため、体力が回復しました。\n").color(NamedTextColor.GREEN))
+                        );
+                    }
                 }
             }
         }
