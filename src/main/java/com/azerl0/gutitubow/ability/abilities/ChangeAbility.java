@@ -53,7 +53,7 @@ public class ChangeAbility extends Ability {
         changeAbilityTask = new BukkitRunnable() {
             @Override
             public void run() {
-                changeAbility();
+                if (player.getGameMode() != GameMode.SPECTATOR) changeAbility();
             }
         }.runTaskTimer(context.gutitubow(), 3 * 20L, 60 * 20L);
 
