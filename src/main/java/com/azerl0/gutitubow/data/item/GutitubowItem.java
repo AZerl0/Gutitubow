@@ -339,8 +339,10 @@ public class GutitubowItem {
         meta.lore(List.of(
                 Component.text("§6「風船」は、ご機嫌な風船と共に空を旅する能力。"),
                 Component.text("§f十分広いスペースがあればハッピーガストを召喚できる。"),
-                Component.text("§fハッピーガストは♥10の体力を持ち、自動で再生する。"),
-                Component.text("§fハッピーガストが倒されてしまうと、完全回復するまで再召喚できない。"),
+                Component.empty(),
+                Component.text("§fハッピーガストの体力はチーム人数によって変動する。"),
+                Component.text("§f体力: §e♥§f3 + (§e♥§f2×チーム人数)"),
+                Component.text("§fハッピーガストは自動で再生し、倒されると完全回復するまで再召喚できない。"),
                 Component.empty(),
                 Component.text("§7操作"),
                 Component.text("§7 [(十分広いスペースに向かって)左クリック] - 召喚"),

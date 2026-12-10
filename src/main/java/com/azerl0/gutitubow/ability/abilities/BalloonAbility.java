@@ -6,9 +6,12 @@ import com.azerl0.gutitubow.ability.AbilityType;
 import com.azerl0.gutitubow.event.gameplayer.GamePlayerDeathEvent;
 import com.azerl0.gutitubow.event.gameplayer.GamePlayerOnAbilityErasureEvent;
 import com.azerl0.gutitubow.event.gameplayer.PlayerFixLeftClickEvent;
+import com.azerl0.gutitubow.game.GutitubowGameMode;
+import com.azerl0.gutitubow.team.GameTeam;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.*;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Block;
 import org.bukkit.entity.HappyGhast;
 import org.bukkit.entity.Player;
@@ -20,12 +23,13 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Random;
 
 public class BalloonAbility extends Ability {
-    private final double HAPPY_GHAST_MAX_HEALTH = 20;
     private @Nullable HappyGhast happyGhast;
-    private double happyGhastHealth = HAPPY_GHAST_MAX_HEALTH;
+    private double happyGhastMaxHealth = 20;
+    private double happyGhastHealth = happyGhastMaxHealth;
     private int happyGhastRegenerationTick;
     private boolean canSummon = true;
     private final ItemStack harness = randomHarness();
@@ -38,6 +42,11 @@ public class BalloonAbility extends Ability {
     @Override
     public @NotNull AbilityType getType() {
         return AbilityType.BALLOON;
+    }
+
+    @Override
+    protected void onInit(Player player) {
+        updateHappyGhastMaxHealth();
     }
 
     @Override
@@ -97,7 +106,7 @@ public class BalloonAbility extends Ability {
         if (happyGhast != null) {
             happyGhastHealth = happyGhast.getHealth();
             if (happyGhast.isDead()) {
-                canSummon = false;
+                onHappyGhastDeath(happyGhast.getLocation());
                 happyGhast = null;
             } else {
                 int highest = getHappyGhastLocationHighest(happyGhast.getLocation());
@@ -108,21 +117,37 @@ public class BalloonAbility extends Ability {
             }
 
         }
-        Component healthMessage = Component.text("ハッピーガスト: ").color(NamedTextColor.GREEN);
-        for (int i = 0; i < HAPPY_GHAST_MAX_HEALTH / 2; i++) {
-            healthMessage = healthMessage.append(Component.text("♥").color(i * 2 < happyGhastHealth ? NamedTextColor.RED : NamedTextColor.GRAY));
+        Component healthMessage = Component.text("ハッピーガスト: ").color(canSummon ? NamedTextColor.GREEN : NamedTextColor.YELLOW);
+        NamedTextColor healthColor = canSummon ? NamedTextColor.RED : NamedTextColor.YELLOW;
+        for (int i = 0; i < happyGhastMaxHealth / 2; i++) {
+            healthMessage = healthMessage.append(Component.text("♥").color(i * 2 < happyGhastHealth ? healthColor : NamedTextColor.GRAY));
         }
         player.sendActionBar(healthMessage);
-        if (happyGhastHealth < HAPPY_GHAST_MAX_HEALTH) {
+        if (happyGhastHealth < happyGhastMaxHealth) {
             happyGhastRegenerationTick++;
             int HAPPY_GHAST_REGENERATION_TICK = 12 * 20;
             if (happyGhastRegenerationTick >= HAPPY_GHAST_REGENERATION_TICK) {
-                happyGhastHealth = Math.min(happyGhastHealth + 2, HAPPY_GHAST_MAX_HEALTH);
+                happyGhastHealth = Math.min(happyGhastHealth + 2, happyGhastMaxHealth);
                 if (happyGhast != null) happyGhast.setHealth(happyGhastHealth);
                 happyGhastRegenerationTick = 0;
-                if (happyGhastHealth >= HAPPY_GHAST_MAX_HEALTH) canSummon = true;
+                if (happyGhastHealth >= happyGhastMaxHealth) canSummon = true;
             }
         }
+    }
+
+    private void onHappyGhastDeath(Location location) {
+        canSummon = false;
+        World world = location.getWorld();
+        Particle.EXPLOSION_EMITTER.builder()
+                .location(location)
+                .spawn();
+        Particle.FLAME.builder()
+                .location(location)
+                .count(10)
+                .offset(1, 1, 1)
+                .spawn();
+        world.playSound(location, Sound.ENTITY_GENERIC_EXPLODE, 1.0f, 2.0f);
+        world.playSound(location, Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f);
     }
 
     private boolean canSendOutGhast(Location location) {
@@ -171,6 +196,7 @@ public class BalloonAbility extends Ability {
 
     private void summonGhast(Location location) {
         happyGhast = location.getWorld().spawn(location, HappyGhast.class);
+        Objects.requireNonNull(happyGhast.getAttribute(Attribute.MAX_HEALTH)).setBaseValue(happyGhastMaxHealth);
         happyGhast.setHealth(happyGhastHealth);
         happyGhast.setAI(false);
         happyGhast.getEquipment().setItem(EquipmentSlot.BODY, harness);
@@ -245,6 +271,19 @@ public class BalloonAbility extends Ability {
         return highest;
     }
 
+    private void updateHappyGhastMaxHealth() {
+        double health = 5 * 2;
+        GutitubowGameMode gameMode = context.game().getGameSetting().getGameMode();
+        if (gameMode.isTeamMode()) {
+            GameTeam team = context.game().getGameTeam(playerUUID);
+            if (team != null) {
+                health += team.getPlayersWithout(playerUUID).size();
+            }
+        }
+        happyGhastMaxHealth = health;
+        happyGhastHealth = Math.min(happyGhastHealth, happyGhastMaxHealth);
+    }
+
     private ItemStack randomHarness() {
         List<Material> harness = List.of(
                 Material.BLACK_HARNESS,
@@ -266,5 +305,4 @@ public class BalloonAbility extends Ability {
         Random random = new Random();
         return ItemStack.of(harness.get(random.nextInt(0, harness.size() - 1)));
     }
-
 }
