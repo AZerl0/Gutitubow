@@ -118,7 +118,7 @@ public class DetectionAbility extends Ability {
 
         resetGlowing();
         detectedPlayers = new HashSet<>(detectingPlayers);
-        for (Player nearPlayer : player.getWorld().getNearbyPlayers(player.getLocation(), 64)) {
+        for (Player nearPlayer : player.getWorld().getNearbyPlayers(player.getLocation(), 128)) {
             if (context.game().isTeammate(player, nearPlayer)) continue;
             detectingPlayers.add(nearPlayer);
             context.glowManager().addGlow(player, nearPlayer);
