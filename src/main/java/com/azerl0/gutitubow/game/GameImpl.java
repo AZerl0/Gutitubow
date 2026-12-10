@@ -655,7 +655,10 @@ public class GameImpl implements Game {
                         player.showPlayer(gutitubow, target);
                     }
                 }
-                if (player.getInventory().getChestplate().getType() == Material.ELYTRA) player.getInventory().setChestplate(ItemStack.of(Material.AIR));
+                if (player.getInventory().getChestplate().getType() == Material.ELYTRA) {
+                    player.getInventory().setChestplate(ItemStack.of(Material.AIR));
+                    player.setGliding(false);
+                }
             }
 
             if (gamePhase.getPhaseNumber() >= 1 && gamePhase.getPhaseNumber() <= 5 && isShrinking()) {
