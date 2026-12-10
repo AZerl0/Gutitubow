@@ -662,7 +662,7 @@ public class GameImpl implements Game {
                         player.setGliding(false);
                     }
                 }
-                
+
                 if (gamePhase.getPhaseNumber() >= 1 && gamePhase.getPhaseNumber() <= 5 && isShrinking()) {
                     if (!isInsideNextSafeArea(player.getLocation())) {
                         Title title = Title.title(
@@ -685,8 +685,8 @@ public class GameImpl implements Game {
                                 .append(Component.text("フェーズを生き延びたため、回復ポーションを入手しました。\n").color(NamedTextColor.GREEN))
                         );
                     } else {
-                        double maxHp = Objects.requireNonNull(player.getAttribute(Attribute.MAX_HEALTH)).getValue();
-                        player.setHealth(Math.min(maxHp, player.getHealth() + 2.0));
+                        GamePlayer gamePlayer = getGamePlayer(player);
+                        gamePlayer.healOneHeart();
                         player.sendMessage(Component.text("\n[!]").color(NamedTextColor.GOLD)
                                 .append(Component.text("フェーズを生き延びたため、体力が回復しました。\n").color(NamedTextColor.GREEN))
                         );

@@ -50,6 +50,7 @@ public enum AbilityType {
     INVERSION(Component.text("反転"), GutitubowItem.ABILITY_ICON_INVERSION),
     ERASURE(Component.text("抹消"), GutitubowItem.ABILITY_ICON_ERASURE),
     SHOTGUN(Component.text("散弾"), GutitubowItem.ABILITY_ICON_SHOTGUN),
+    HEALING(Component.text("治癒"), GutitubowItem.ABILITY_ICON_HEALING),
     MINDSEYE(Component.text("心眼"), GutitubowItem.ABILITY_ICON_MINDSEYE),
     CRASH(Component.text("鉄槌"), GutitubowItem.ABILITY_ICON_CRASH);
 

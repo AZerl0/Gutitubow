@@ -953,4 +953,22 @@ public class GutitubowItem {
         itemStack.setItemMeta(meta);
         ABILITY_ICON_CRASH = itemStack.clone();
     }
+
+    public static final ItemStack ABILITY_ICON_HEALING;
+    static {
+        ItemStack itemStack = new ItemStack(Material.GLISTERING_MELON_SLICE);
+
+        ItemMeta meta = itemStack.getItemMeta();
+        meta.lore(List.of(
+                Component.text("§6「治癒」は、この世界で唯一の回復能力。"),
+
+                Component.text("§f自分と味方の体力を、ポーション無しで回復させることができる。"),
+                Component.empty(),
+                Component.text("§7操作"),
+                Component.text("§7[スニーク(10秒)] - 自分と周囲の味方を回復")
+        ));
+
+        itemStack.setItemMeta(meta);
+        ABILITY_ICON_HEALING = itemStack.clone();
+    }
 }

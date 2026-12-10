@@ -974,4 +974,12 @@ public class GamePlayer {
             ParticleUtil.spawnParticleLine(p1, p2, 1, particle);
         }
     }
+
+    public void healOneHeart() {
+        Player player = getPlayer();
+        if (player == null) return;
+
+        double maxHp = Objects.requireNonNull(player.getAttribute(Attribute.MAX_HEALTH)).getValue();
+        player.setHealth(Math.min(maxHp, player.getHealth() + 2.0));
+    }
 }
