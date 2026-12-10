@@ -56,6 +56,7 @@ public class AbstractAbilitiesGUI extends AbstractGUI {
         addAbilityButton(AbilityType.HEALING);
         addAbilityButton(AbilityType.MINDSEYE);
         addAbilityButton(AbilityType.CRASH);
+        addAbilityButton(AbilityType.CAMOUFLAGE);
     }
 
     public void addAbilityButton(AbilityType type) {

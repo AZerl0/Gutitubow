@@ -971,4 +971,24 @@ public class GutitubowItem {
         itemStack.setItemMeta(meta);
         ABILITY_ICON_HEALING = itemStack.clone();
     }
+
+    public static final ItemStack ABILITY_ICON_CAMOUFLAGE;
+    static {
+        ItemStack itemStack = new ItemStack(Material.MOSS_BLOCK);
+
+        ItemMeta meta = itemStack.getItemMeta();
+        meta.lore(List.of(
+                Component.text("§6「迷彩」は、景色に紛れ身を隠す能力。"),
+
+                Component.text("§f32m以上離れた敵から、自身の姿が認識されない。"),
+                Component.text("§fただし、手に持っているアイテムやダッシュの土煙は目視される。"),
+                Component.text("§f迷彩の発動距離は敵に矢を当てれば当てるほど短くなる。"),
+                Component.empty(),
+                Component.text("§7操作"),
+                Component.text("§7 なし")
+        ));
+
+        itemStack.setItemMeta(meta);
+        ABILITY_ICON_CAMOUFLAGE = itemStack.clone();
+    }
 }

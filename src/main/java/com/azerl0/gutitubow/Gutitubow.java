@@ -195,6 +195,7 @@ public final class Gutitubow extends JavaPlugin {
         AbilityRegistry.register(AbilityType.HEALING, HealingAbility::new);
         AbilityRegistry.register(AbilityType.MINDSEYE, MindsEyeAbility::new);
         AbilityRegistry.register(AbilityType.CRASH, CrashAbility::new);
+        AbilityRegistry.register(AbilityType.CAMOUFLAGE, CamouflageAbility::new);
     }
 
     public GutitubowManagers getGutitubowManagers() {

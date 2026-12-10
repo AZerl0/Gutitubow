@@ -52,7 +52,8 @@ public enum AbilityType {
     SHOTGUN(Component.text("散弾"), GutitubowItem.ABILITY_ICON_SHOTGUN),
     HEALING(Component.text("治癒"), GutitubowItem.ABILITY_ICON_HEALING),
     MINDSEYE(Component.text("心眼"), GutitubowItem.ABILITY_ICON_MINDSEYE),
-    CRASH(Component.text("鉄槌"), GutitubowItem.ABILITY_ICON_CRASH);
+    CRASH(Component.text("鉄槌"), GutitubowItem.ABILITY_ICON_CRASH),
+    CAMOUFLAGE(Component.text("迷彩"), GutitubowItem.ABILITY_ICON_CAMOUFLAGE);
 
     private final Component name;
     private final ItemStack displayItem;
