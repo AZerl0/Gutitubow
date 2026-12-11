@@ -13,6 +13,7 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 
 public class CrashAbility extends Ability {
@@ -46,6 +47,11 @@ public class CrashAbility extends Ability {
             if (context.game().isTeammate(nearPlayer.getUniqueId(), playerUUID)) continue;
             GamePlayer gamePlayer = context.game().getGamePlayer(nearPlayer);
             gamePlayer.setStunTick(duration);
+            Vector knockback = nearPlayer.getLocation().toVector()
+                    .subtract(location.clone().add(0.0, -0.2, 0.0).toVector())
+                    .normalize()
+                    .multiply(1.5);
+            nearPlayer.setVelocity(knockback);
         }
         event.getEntity().getWorld().playSound(location, Sound.BLOCK_ANVIL_LAND, 0.75f, 0.5f);
         Particle.EXPLOSION_EMITTER.builder()
