@@ -425,6 +425,14 @@ public class GamePlayer {
                     PostEffectUtil.applyDistortionEffect(player, strength / 2);
                     PostEffectUtil.applyGrayEffect(player, strength);
                 }
+
+                Particle.CRIT.builder()
+                        .location(player.getEyeLocation())
+                        .count(3)
+                        .offset(0.15, 0.15, 0.15)
+                        .speed(0)
+                        .force(true)
+                        .spawn();
             }
 
             if (remainedErasureTick > 0) {
