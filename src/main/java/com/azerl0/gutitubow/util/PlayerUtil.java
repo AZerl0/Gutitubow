@@ -14,12 +14,12 @@ import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Objects;
-import java.util.UUID;
+import java.util.*;
 import java.util.function.Consumer;
 
 
 public class PlayerUtil {
+    private static final Set<Player> BEDROCK_PLAYERS = new HashSet<>();
 
     public static void playTotemAnimation(Player viewer, Player target) {
         WrapperPlayServerEntityStatus packet =
@@ -113,5 +113,30 @@ public class PlayerUtil {
     public static void removeAttributeModifier(Player player, Attribute attribute, NamespacedKey key) {
         AttributeInstance instance = player.getAttribute(attribute);
         if (instance != null) instance.removeModifier(key);
+    }
+
+    public static Collection<Player> getBedrockPlayers() {
+        return Collections.unmodifiableSet(BEDROCK_PLAYERS);
+    }
+
+    public static boolean isBedrockPlayer(Player player) {
+        return BEDROCK_PLAYERS.contains(player);
+    }
+
+    public static void addBedrockPlayer(Player player) {
+        BEDROCK_PLAYERS.add(player);
+    }
+
+    public static void removeBedrockPlayer(Player player) {
+        BEDROCK_PLAYERS.remove(player);
+    }
+
+    public static Collection<Player> getJavaPlayers() {
+        Set<Player> javaPlayers = new HashSet<>();
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            if (!isBedrockPlayer(player)) javaPlayers.add(player);
+        }
+
+        return javaPlayers;
     }
 }

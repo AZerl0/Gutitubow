@@ -8,6 +8,7 @@ import com.azerl0.gutitubow.entity.GutitubowEntityManager;
 import com.azerl0.gutitubow.debug.DebugManager;
 import com.azerl0.gutitubow.firstjoin.FirstJoin;
 import com.azerl0.gutitubow.game.*;
+import com.azerl0.gutitubow.player.PlayerListener;
 import com.azerl0.gutitubow.profiler.ProfileListener;
 import com.azerl0.gutitubow.profiler.ProfileManager;
 import com.azerl0.gutitubow.profiler.SkinDataListener;
@@ -91,6 +92,7 @@ public final class Gutitubow extends JavaPlugin {
         pluginManager.registerEvents(new FirstJoin(), this);
         pluginManager.registerEvents(new SkinDataListener(gutitubowManagers.getSkinDataManager()), this);
         pluginManager.registerEvents(new ProfileListener(gutitubowManagers.getProfileManager()), this);
+        pluginManager.registerEvents(new PlayerListener(), this);
 
         // packetListener登録
         EventManager eventManager = PacketEvents.getAPI().getEventManager();
