@@ -52,7 +52,7 @@ public class MindsEyeAbility extends Ability {
             Player detectedPlayer = Bukkit.getPlayer(uuid);
             if (detectedPlayer == null) continue;
 
-            if (detectedPlayer.getLocation().distance(player.getLocation()) > 16.1) {
+            if (detectedPlayer.getLocation().distance(player.getLocation()) > 16.0) {
                 removeDetectingPlayer(detectedPlayer);
             } else {
                 detectingPlayers.add(uuid);
@@ -65,6 +65,8 @@ public class MindsEyeAbility extends Ability {
             if (context.game().isTeammate(player, nearPlayer)) continue;
             if (detectingPlayers.contains(nearPlayer.getUniqueId())) continue;
             if (nearPlayer.getGameMode() == GameMode.SPECTATOR) continue;
+            double distance = nearPlayer.getLocation().distance(player.getLocation());
+            if (distance > 16.0) continue;
 
             detectingPlayers.add(nearPlayer.getUniqueId());
             player.playSound(player, Sound.ENTITY_ALLAY_ITEM_THROWN, 1.0f, 1.0f);
