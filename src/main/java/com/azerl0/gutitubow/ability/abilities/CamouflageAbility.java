@@ -66,7 +66,7 @@ public class CamouflageAbility extends Ability {
                 Particle.CLOUD.builder()
                         .receivers(anyPlayer)
                         .location(player.getLocation())
-                        .offset(0.05, 0.5, 0.05)
+                        .offset(0.05, 1.25, 0.05)
                         .speed(0.1)
                         .count(10)
                         .force(true)
