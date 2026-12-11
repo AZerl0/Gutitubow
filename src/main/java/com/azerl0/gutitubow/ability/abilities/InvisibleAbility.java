@@ -104,11 +104,12 @@ public class InvisibleAbility extends Ability {
     }
 
     private void startInvisible() {
+        isInvisible = true;
+        toInvisibleProgressTick = 0;
         Player player = getPlayer();
         if (player == null) return;
 
         player.playSound(player, Sound.ENTITY_PHANTOM_AMBIENT, 1.0f, 1.0f);
-        isInvisible = true;
     }
 
     @Override
@@ -131,6 +132,7 @@ public class InvisibleAbility extends Ability {
 
     private void stopInvisible() {
         if (!isInvisible) return;
+        isInvisible = false;
         Player player = getPlayer();
         if (player == null) return;
 
