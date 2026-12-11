@@ -277,7 +277,7 @@ public class BalloonAbility extends Ability {
         if (gameMode.isTeamMode()) {
             GameTeam team = context.game().getGameTeam(playerUUID);
             if (team != null) {
-                health += team.getPlayersWithout(playerUUID).size();
+                health += team.getPlayersWithout(playerUUID).size() * 2;
             }
         }
         happyGhastMaxHealth = health;
