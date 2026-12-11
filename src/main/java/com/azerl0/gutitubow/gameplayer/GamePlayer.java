@@ -440,15 +440,15 @@ public class GamePlayer {
             }
 
             updateBedrockBorderParticle(player);
-        }
 
-        if (firstElytraFlag && player != null) {
-            if (((Entity) player).isOnGround()) {
-                resetFirstElytra();
-                return;
-            }
-            if (!player.isInsideVehicle()) {
-                player.setGliding(true);
+            if (firstElytraFlag) {
+                if (((Entity) player).isOnGround() || player.getInventory().getChestplate().getType() != Material.ELYTRA) {
+                    resetFirstElytra();
+                    return;
+                }
+                if (!player.isInsideVehicle()) {
+                    player.setGliding(true);
+                }
             }
         }
     }
@@ -471,10 +471,10 @@ public class GamePlayer {
     }
 
     public void resetFirstElytra() {
+        firstElytraFlag = false;
         Player player = getPlayer();
         if (player == null) return;
         getPlayer().getInventory().setChestplate(new ItemStack(Material.AIR));
-        firstElytraFlag = false;
     }
 
     public int getPotionAmount() {

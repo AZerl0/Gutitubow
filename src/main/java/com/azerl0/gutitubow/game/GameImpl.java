@@ -636,7 +636,6 @@ public class GameImpl implements Game {
                 GameEvent nextGameEvent = getGameSetting().getGameEventController().getEvent(nextGameEventControllerGameEventType);
                 if (nextGameEvent != null) Bukkit.getScheduler().runTaskLater(Gutitubow.get(), () -> nextGameEvent.activate(true), 60L);
             }
-
         }
 
         // Player への処理
@@ -658,8 +657,7 @@ public class GameImpl implements Game {
                         }
                     }
                     if (player.getInventory().getChestplate().getType() == Material.ELYTRA) {
-                        player.getInventory().setChestplate(ItemStack.of(Material.AIR));
-                        player.setGliding(false);
+                        player.getInventory().setChestplate(null);
                     }
                 }
 
